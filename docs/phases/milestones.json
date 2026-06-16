@@ -1,0 +1,8 @@
+{
+  "Phase 0: Foundation": "phase:0",
+  "Phase 1: Core Extraction": "phase:1",
+  "Phase 2: CLI, Docs & Release": "phase:2",
+  "Phase 3: Downstream Migration": "phase:3",
+  "Phase 4: CI/CD Parity & Release Hardening": "phase:4",
+  "Phase 5: Downstream Migration": "phase:5"
+}

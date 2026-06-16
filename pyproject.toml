@@ -34,11 +34,11 @@ dev = [
     "pytest>=8.0.0",
     "pytest-cov>=4.1.0",
     "pytest-asyncio>=0.23.0",
-    "pytest-cov>=4.1.0",
     "mypy>=1.8.0",
     "ruff>=0.2.0",
     "black>=24.0.0",
     "pre-commit>=3.6.0",
+    "genbadge[coverage]>=1.1.0",
 ]
 
 [project.urls]
@@ -63,7 +63,9 @@ addopts = [
     "-v",
     "--cov=src/champi_ipc",
     "--cov-report=term-missing",
+    "--cov-report=xml",
     "--cov-report=html",
+    "--cov-fail-under=87",
 ]
 
 [tool.mypy]
@@ -90,6 +92,18 @@ select = [
 ignore = [
     "E501",  # line too long (handled by black)
 ]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+tag_format = "v$version"
+version_files = [
+    "pyproject.toml:version",
+    "src/champi_ipc/__init__.py:__version__"
+]
+update_changelog_on_bump = false
+changelog_file = "CHANGELOG.md"
+changelog_incremental = true
 
 [tool.black]
 line-length = 88
